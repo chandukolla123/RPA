@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Quiz Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- INPUT SCREEN -->
+  <div id="input-screen" class="screen active">
+    <div class="card">
+      <h1>Study Quiz Generator</h1>
+      <p class="subtitle">Type a topic or paste your notes — we'll turn it into a quiz.</p>
+
+      <label for="topic-input">Topic or Notes</label>
+      <textarea id="topic-input" placeholder="e.g. The causes of World War 1, or paste your study notes here..."></textarea>
+
+      <label for="difficulty-select">Difficulty</label>
+      <select id="difficulty-select">
+        <option value="Easy">Easy</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+      <button id="generate-btn" disabled>Generate Quiz</button>
+
+      <div id="input-error" class="error-msg hidden"></div>
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p>Generating your quiz...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="screen hidden">
+    <div class="card">
+      <div class="progress-label" id="progress-label">Question 1 of 5</div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+
+      <h2 id="question-text"></h2>
+
+      <div id="options-container"></div>
+
+      <button id="next-btn" class="hidden">Next Question</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results-screen" class="screen hidden">
+    <div class="card">
+      <div id="score-emoji">🎉</div>
+      <h2 id="score-text"></h2>
+      <p id="score-message"></p>
+
+      <div class="results-buttons">
+        <button id="retry-btn">Try Again</button>
+        <button id="new-quiz-btn" class="secondary">New Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
